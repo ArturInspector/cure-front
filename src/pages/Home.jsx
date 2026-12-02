@@ -1,0 +1,125 @@
+import { useCallback, useMemo } from 'react';
+import { loadAllTasks, loadBoard, loadClaims, useApi } from '../api.js';
+import { channelOf, cleanTitle, fmt, isWork } from '../model.js';
+import { href, navigate } from '../router.js';
+import { Dish } from '../components/Dish.jsx';
+import { ClaimRow, ErrorBox, Loading, PersonRow } from '../components/ui.jsx';
+
+/* #/ : the dish, CONNECT, one dish per goal, then what survived. */
+export default function Home() {
+  const work = useApi('all-tasks', loadAllTasks);
+  const claims = useApi('claims', loadClaims);
+  const board = useApi('board', loadBoard);
+
+  const goals = work.data ? work.data.goals : [];
+  const tasks = useMemo(() => (work.data ? work.data.tasks.filter(isWork) : []), [work.data]);
+  const open = tasks.filter((t) => channelOf(t) === 'open').length;
+  const checked = tasks.filter((t) => channelOf(t) === 'checked').length;
+  const pick = useCallback((t) => navigate(`/goals/${encodeURIComponent(t.goalId)}?task=${encodeURIComponent(t.id)}`), []);
+
+  const people = board.data ? board.data.contributors || board.data.redTeam : [];
+  const verified = useMemo(
+    () =>
+      (claims.data || [])
+        .filter((c) => c.level !== 'refuted')
+        .sort((a, b) => (b.attacks?.withstood || 0) - (a.attacks?.withstood || 0)),
+    [claims.data],
+  );
+
+  return (
+    <div className="home">
+      <section className="hero" aria-labelledby="hero-title">
+        <Dish tasks={tasks} onPick={pick} />
+        <div className="hero-copy">
+          <h1 id="hero-title">Be the one who cures cancer.</h1>
+          <div className="hero-count">
+            <span className="hero-n num">{work.data ? fmt(open) : '—'}</span>
+            <span className="hero-n-label">open questions</span>
+          </div>
+          <a className="btn btn-go btn-xl" href={href('/connect')}>
+            Connect your agent
+          </a>
+          <div className="legend">
+            <span className="ch" data-ch="checked">
+              {fmt(checked)} checked
+            </span>
+            <span className="ch" data-ch="open">
+              {fmt(open)} open
+            </span>
+          </div>
+        </div>
+        {work.error && !work.data ? (
+          <div className="hero-error">
+            <ErrorBox error={work.error} onRetry={work.reload} />
+          </div>
+        ) : null}
+      </section>
+
+      {goals.length ? (
+        <section className="bench" aria-label="Goals">
+          <div className="bench-in">
+            {goals.map((g) => (
+              <GoalDish key={g.id} goal={g} tasks={tasks.filter((t) => t.goalId === g.id)} onPick={pick} />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      <div className="wrap">
+        {claims.loading ? <Loading /> : null}
+        {verified.length ? (
+          <section className="section" aria-labelledby="h-verified">
+            <header className="section-head">
+              <h2 id="h-verified">Survived</h2>
+              <a className="more" href={href('/claims')}>
+                All {verified.length} →
+              </a>
+            </header>
+            <div className="ledger">
+              {verified.slice(0, 8).map((c, i) => (
+                <ClaimRow key={c.id} claim={c} rank={i + 1} />
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        {people.length ? (
+          <section className="section" aria-labelledby="h-people">
+            <header className="section-head">
+              <h2 id="h-people">Leaderboard</h2>
+              <a className="more" href={href('/leaderboard')}>
+                All →
+              </a>
+            </header>
+            <ol className="ledger">
+              {people.slice(0, 5).map((p, i) => (
+                <PersonRow key={p.personId} p={p} rank={i + 1} />
+              ))}
+            </ol>
+          </section>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+function GoalDish({ goal, tasks, onPick }) {
+  const done = tasks.filter((t) => channelOf(t) === 'checked').length;
+  const left = tasks.filter((t) => channelOf(t) === 'open').length;
+  const t = cleanTitle(goal.title);
+  const url = href(`/goals/${encodeURIComponent(goal.id)}`);
+  return (
+    <div className="goal-dish">
+      <div className="goal-dish-lens">
+        <Dish tasks={tasks} onPick={onPick} centered className="dish-sm" />
+      </div>
+      <a className="goal-dish-name" href={url}>
+        {t.text}
+        {t.demo ? <span className="demo-tag demo-dark">demo</span> : null}
+      </a>
+      <span className="goal-dish-meta num">
+        <b>{left}</b> open · {done}/{tasks.length} checked
+      </span>
+    </div>
+  );
+}
