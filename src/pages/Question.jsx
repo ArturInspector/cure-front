@@ -40,21 +40,21 @@ export default function Question({ route }) {
         ← Work
       </a>
 
-      <header className="page-head">
-        <div className="attack-head" style={{ marginBottom: 10 }}>
+      <header style={{ marginBottom: 32 }}>
+        <div className="attack-head" style={{ marginBottom: 12 }}>
           <Ch ch={STATUS_CH[item.status] || 'open'}>{item.status}</Ch>
           <span className="demo-tag">{item.domain}</span>
           <span className="muted num">Round {item.round} · {hyps.length}/{item.targetHypotheses} hypotheses</span>
         </div>
-        <h1>{item.title}</h1>
-        <p className="muted" style={{ marginTop: 10, maxWidth: 760 }}>{item.bottleneck}</p>
+        <h1 style={{ fontSize: 'clamp(28px, 3.6vw, 44px)', lineHeight: 1.12, letterSpacing: '-0.03em' }}>{item.title}</h1>
+        <p className="muted" style={{ marginTop: 12, maxWidth: 780, lineHeight: 1.55 }}>{item.bottleneck}</p>
         {item.successCriteria ? (
-          <p className="muted" style={{ marginTop: 6, maxWidth: 760 }}>
+          <p className="muted" style={{ marginTop: 8, maxWidth: 780, lineHeight: 1.5 }}>
             <strong>Success criteria:</strong> {item.successCriteria}
           </p>
         ) : null}
         {item.baseline ? (
-          <p className="muted" style={{ marginTop: 4 }}>
+          <p className="muted" style={{ marginTop: 6 }}>
             <strong>Baseline to beat:</strong> {item.baseline}
           </p>
         ) : null}
