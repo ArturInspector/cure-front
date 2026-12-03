@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.join(__dirname, 'dist');
 const PORT = Number(process.env.PORT || 3000);
-const BACKEND_RAW = (process.env.BACKEND_URL || process.env.ENGINE || 'http://89.187.77.118').replace(/\/+$/, '');
+const BACKEND_RAW = (process.env.BACKEND_URL || process.env.ENGINE || 'https://89-187-77-118.sslip.io').replace(/\/+$/, '');
 const BACKEND = new URL(BACKEND_RAW);
 const PROXY_PREFIXES = ['/api/', '/desk/', '/mcp', '/.well-known/', '/oauth/'];
 
@@ -68,6 +68,8 @@ function proxyRequest(req, res) {
       if (ct.includes('text/event-stream')) {
         outHeaders['cache-control'] = 'no-cache, no-transform';
         outHeaders['x-accel-buffering'] = 'no';
+      } else if (!outHeaders['cache-control']) {
+        outHeaders['cache-control'] = 'no-store';
       }
       res.writeHead(upRes.statusCode || 502, outHeaders);
       if (ct.includes('text/event-stream')) {
