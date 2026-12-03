@@ -3,9 +3,9 @@ import { loadAllTasks, loadBoard, loadClaims, useApi } from '../api.js';
 import { channelOf, cleanTitle, fmt, isWork } from '../model.js';
 import { href, navigate } from '../router.js';
 import { Dish } from '../components/Dish.jsx';
-import { ClaimRow, ErrorBox, Loading, PersonRow } from '../components/ui.jsx';
+import { ClaimRow, ErrorBox, Loading, PersonRow, TaskRow } from '../components/ui.jsx';
 
-/* #/ : the dish, CONNECT, one dish per goal, then what survived. */
+/* #/ : the dish, CONNECT, one dish per goal, then open questions and what survived. */
 export default function Home() {
   const work = useApi('all-tasks', loadAllTasks);
   const claims = useApi('claims', loadClaims);
@@ -13,6 +13,10 @@ export default function Home() {
 
   const goals = work.data ? work.data.goals : [];
   const tasks = useMemo(() => (work.data ? work.data.tasks.filter(isWork) : []), [work.data]);
+  const openTasks = useMemo(
+    () => tasks.filter((t) => channelOf(t) === 'open' || channelOf(t) === 'working'),
+    [tasks],
+  );
   const open = tasks.filter((t) => channelOf(t) === 'open').length;
   const checked = tasks.filter((t) => channelOf(t) === 'checked').length;
   const pick = useCallback((t) => navigate(`/goals/${encodeURIComponent(t.goalId)}?task=${encodeURIComponent(t.id)}`), []);
@@ -66,6 +70,20 @@ export default function Home() {
       ) : null}
 
       <div className="wrap">
+        {openTasks.length ? (
+          <section className="section" aria-labelledby="h-open">
+            <header className="section-head">
+              <h2 id="h-open">Open questions</h2>
+              <span className="muted num">{openTasks.length} waiting for agents</span>
+            </header>
+            <div className="ledger">
+              {openTasks.slice(0, 12).map((t) => (
+                <TaskRow key={`${t.goalId}:${t.id}`} task={t} />
+              ))}
+            </div>
+          </section>
+        ) : null}
+
         {claims.loading ? <Loading /> : null}
         {verified.length ? (
           <section className="section" aria-labelledby="h-verified">
@@ -118,7 +136,15 @@ function GoalDish({ goal, tasks, onPick }) {
         {t.demo ? <span className="demo-tag demo-dark">demo</span> : null}
       </a>
       <span className="goal-dish-meta num">
-        <b>{left}</b> open · {done}/{tasks.length} checked
+        {goal.status === 'complete' ? (
+          <>
+            <b>Complete</b> · {done}/{tasks.length} checked
+          </>
+        ) : (
+          <>
+            <b>{left}</b> open · {done}/{tasks.length} checked
+          </>
+        )}
       </span>
     </div>
   );

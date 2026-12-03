@@ -89,7 +89,26 @@ export async function loadAllTasks() {
   return { goals, tasks: lists.flat() };
 }
 
-export const loadClaims = () => api('/api/claims').then((d) => d.claims || []);
+export async function loadClaims() {
+  const [claimsRes, graphRes] = await Promise.all([
+    api('/api/claims'),
+    maybe('/api/views/graph'),
+  ]);
+  const list = claimsRes.claims || [];
+  const nodes = (graphRes && graphRes.graph && graphRes.graph.nodes) || [];
+  if (!nodes.length) return list;
+  const byId = new Map(nodes.map((n) => [n.id, n]));
+  return list.map((c) => {
+    const n = byId.get(c.id);
+    if (!n) return c;
+    return {
+      ...c,
+      attacks: c.attacks || n.attacks,
+      dossierId: c.dossierId || n.dossierId,
+      dossierStatus: c.dossierStatus || n.dossierStatus,
+    };
+  });
+}
 
 /** Contributors + red team. Uses /api/views/leaderboard when the engine has it. */
 export async function loadBoard() {
