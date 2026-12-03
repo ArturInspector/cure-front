@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 const ROUTES = [
   ['home', /^\/$/],
   ['goal', /^\/goals\/([^/]+)$/],
+  ['question', /^\/questions\/([^/]+)$/],
   ['claims', /^\/claims$/],
   ['claim', /^\/claims\/([^/]+)$/],
   ['leaderboard', /^\/leaderboard$/],

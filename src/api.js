@@ -110,6 +110,9 @@ export async function loadClaims() {
   });
 }
 
+export const loadQuestions = () => maybe('/api/questions?limit=20').then((d) => (d && d.questions) || []);
+export const loadQuestion = (id) => api(`/api/questions/${encodeURIComponent(id)}`);
+
 /** Contributors + red team. Uses /api/views/leaderboard when the engine has it. */
 export async function loadBoard() {
   const v = await maybe('/api/views/leaderboard');

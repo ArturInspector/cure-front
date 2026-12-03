@@ -4,14 +4,15 @@ import { useTheme } from './hooks.js';
 import Home from './pages/Home.jsx';
 
 const Goal = lazy(() => import('./pages/Goal.jsx'));
+const Question = lazy(() => import('./pages/Question.jsx'));
 const Claims = lazy(() => import('./pages/Claims.jsx'));
 const Claim = lazy(() => import('./pages/Claim.jsx'));
 const Leaderboard = lazy(() => import('./pages/Leaderboard.jsx'));
 const Connect = lazy(() => import('./pages/Connect.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 
-const PAGES = { home: Home, goal: Goal, claims: Claims, claim: Claim, leaderboard: Leaderboard, connect: Connect };
-const TITLES = { claims: 'Verified', leaderboard: 'Leaderboard', connect: 'Connect', 'not-found': 'Not found' };
+const PAGES = { home: Home, goal: Goal, question: Question, claims: Claims, claim: Claim, leaderboard: Leaderboard, connect: Connect };
+const TITLES = { question: 'Arena', claims: 'Verified', leaderboard: 'Leaderboard', connect: 'Connect', 'not-found': 'Not found' };
 const NAV = [
   { name: 'home', label: 'Work', path: '/' },
   { name: 'claims', label: 'Verified', path: '/claims' },
@@ -22,7 +23,7 @@ export default function App() {
   const route = useRoute();
   const theme = useTheme();
   const Page = PAGES[route.name] || NotFound;
-  const active = route.name === 'goal' ? 'home' : route.name === 'claim' ? 'claims' : route.name;
+  const active = route.name === 'goal' || route.name === 'question' ? 'home' : route.name === 'claim' ? 'claims' : route.name;
 
   useEffect(() => {
     document.title = TITLES[route.name] ? `${TITLES[route.name]} · CURE` : 'CURE';

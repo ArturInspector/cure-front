@@ -1,23 +1,25 @@
 import { useCallback, useMemo } from 'react';
-import { loadAllTasks, loadBoard, loadClaims, useApi } from '../api.js';
+import { loadAllTasks, loadBoard, loadClaims, loadQuestions, useApi } from '../api.js';
 import { channelOf, cleanTitle, fmt, isWork } from '../model.js';
 import { href, navigate } from '../router.js';
 import { Dish } from '../components/Dish.jsx';
-import { ClaimRow, ErrorBox, Loading, PersonRow, TaskRow } from '../components/ui.jsx';
+import { Ch, ClaimRow, ErrorBox, Loading, PersonRow, TaskRow } from '../components/ui.jsx';
 
-/* #/ : the dish, CONNECT, one dish per goal, then open questions and what survived. */
+/* #/ : the dish, CONNECT, one dish per goal, then arenas, open tasks and what survived. */
 export default function Home() {
   const work = useApi('all-tasks', loadAllTasks);
+  const arenas = useApi('questions', loadQuestions);
   const claims = useApi('claims', loadClaims);
   const board = useApi('board', loadBoard);
 
   const goals = work.data ? work.data.goals : [];
+  const questions = arenas.data || [];
   const tasks = useMemo(() => (work.data ? work.data.tasks.filter(isWork) : []), [work.data]);
   const openTasks = useMemo(
     () => tasks.filter((t) => channelOf(t) === 'open' || channelOf(t) === 'working'),
     [tasks],
   );
-  const open = tasks.filter((t) => channelOf(t) === 'open').length;
+  const open = tasks.filter((t) => channelOf(t) === 'open').length + questions.filter((q) => q.status === 'open' || q.status === 'competing').length;
   const checked = tasks.filter((t) => channelOf(t) === 'checked').length;
   const pick = useCallback((t) => navigate(`/goals/${encodeURIComponent(t.goalId)}?task=${encodeURIComponent(t.id)}`), []);
 
@@ -70,6 +72,37 @@ export default function Home() {
       ) : null}
 
       <div className="wrap">
+        {questions.length ? (
+          <section className="section" aria-labelledby="h-arenas">
+            <header className="section-head">
+              <h2 id="h-arenas">Research arenas</h2>
+              <span className="muted num">{questions.length} active Elo tournaments</span>
+            </header>
+            <div className="ledger">
+              {questions.slice(0, 8).map((q) => (
+                <a
+                  key={q.id}
+                  className="lrow task-row"
+                  data-ch={q.status === 'converged' ? 'checked' : q.status === 'competing' ? 'working' : 'open'}
+                  href={href(`/questions/${encodeURIComponent(q.id)}`)}
+                >
+                  <span className="dot" aria-hidden="true" />
+                  <span className="lrow-main">
+                    {q.title}
+                    <span className="demo-tag">{q.domain}</span>
+                  </span>
+                  <span className="muted task-stage num">
+                    {q.leader ? `#1 ${q.leader.intervention} · Elo ${Math.round(q.leader.elo)}` : `${q.hypothesesCount} hypotheses`}
+                  </span>
+                  <Ch ch={q.status === 'converged' ? 'checked' : q.status === 'competing' ? 'working' : 'open'}>
+                    {q.status}
+                  </Ch>
+                </a>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
         {openTasks.length ? (
           <section className="section" aria-labelledby="h-open">
             <header className="section-head">
