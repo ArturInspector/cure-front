@@ -1374,3 +1374,134 @@ a.lrow:active {
     border-top: 0;
   }
 }
+
+/* Lab Protocols — Sent to laboratories */
+.proto-lead {
+  margin: 0;
+  max-width: 680px;
+  font-size: 16px;
+}
+.proto-row .dot {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--glow, #5cf2a6);
+  box-shadow: 0 0 10px var(--glow, #5cf2a6);
+}
+.proto-row-link {
+  text-decoration: none;
+  font-weight: 600;
+}
+.proto-row-title {
+  color: var(--fg);
+}
+.proto-row-pdfs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.pdf-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--go);
+  color: var(--go-ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 140ms var(--ease);
+}
+.pdf-pill-quiet {
+  background: var(--bg-soft);
+  color: var(--fg);
+  font-weight: 600;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pdf-pill:hover {
+    opacity: 0.86;
+  }
+  .proto-row-link:hover .proto-row-title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+@media (max-width: 719px) {
+  .proto-row {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+  .proto-row-link {
+    flex-basis: calc(100% - 26px);
+    white-space: normal;
+  }
+  .proto-row .ch {
+    margin-left: 22px;
+  }
+}
+.proto-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+.proto-card {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.proto-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.proto-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.proto-title {
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+.proto-indication {
+  margin: 0;
+  color: var(--fg-muted);
+  font-weight: 500;
+}
+.proto-facts {
+  margin-top: 6px;
+  gap: 10px 24px;
+}
+.proto-facts dt {
+  min-width: 120px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.proto-facts dd {
+  font-size: 15px;
+}
+.proto-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+@media (max-width: 599px) {
+  .proto-facts {
+    grid-template-columns: 1fr;
+    gap: 4px 0;
+  }
+  .proto-facts dd {
+    margin-bottom: 10px;
+  }
+}

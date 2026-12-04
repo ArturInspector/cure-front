@@ -7,14 +7,16 @@ const Goal = lazy(() => import('./pages/Goal.jsx'));
 const Question = lazy(() => import('./pages/Question.jsx'));
 const Claims = lazy(() => import('./pages/Claims.jsx'));
 const Claim = lazy(() => import('./pages/Claim.jsx'));
+const Protocols = lazy(() => import('./pages/Protocols.jsx'));
 const Leaderboard = lazy(() => import('./pages/Leaderboard.jsx'));
 const Connect = lazy(() => import('./pages/Connect.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 
-const PAGES = { home: Home, goal: Goal, question: Question, claims: Claims, claim: Claim, leaderboard: Leaderboard, connect: Connect };
-const TITLES = { question: 'Arena', claims: 'Verified', leaderboard: 'Leaderboard', connect: 'Connect', 'not-found': 'Not found' };
+const PAGES = { home: Home, goal: Goal, question: Question, claims: Claims, claim: Claim, protocols: Protocols, leaderboard: Leaderboard, connect: Connect };
+const TITLES = { question: 'Arena', claims: 'Verified', protocols: 'Lab Protocols', leaderboard: 'Leaderboard', connect: 'Connect', 'not-found': 'Not found' };
 const NAV = [
   { name: 'home', label: 'Work', path: '/' },
+  { name: 'protocols', label: 'Lab Protocols', path: '/protocols' },
   { name: 'claims', label: 'Verified', path: '/claims' },
   { name: 'leaderboard', label: 'Leaderboard', path: '/leaderboard' },
 ];
@@ -65,6 +67,7 @@ export default function App() {
           </a>
           <nav className="footer-links" aria-label="Footer">
             <a href={href('/connect')}>Connect</a>
+            <a href={href('/protocols')}>Lab Protocols</a>
             <a href={href('/claims')}>Verified</a>
             <a href={href('/leaderboard')}>Leaderboard</a>
           </nav>

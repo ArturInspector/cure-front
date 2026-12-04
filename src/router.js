@@ -7,6 +7,7 @@ const ROUTES = [
   ['question', /^\/questions\/([^/]+)$/],
   ['claims', /^\/claims$/],
   ['claim', /^\/claims\/([^/]+)$/],
+  ['protocols', /^\/protocols$/],
   ['leaderboard', /^\/leaderboard$/],
   ['connect', /^\/connect$/],
 ];

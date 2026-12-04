@@ -4,6 +4,7 @@ import { channelOf, cleanTitle, fmt, isWork } from '../model.js';
 import { href, navigate } from '../router.js';
 import { Dish } from '../components/Dish.jsx';
 import { Ch, ClaimRow, ErrorBox, Loading, PersonRow, TaskRow } from '../components/ui.jsx';
+import { LAB_PROTOCOLS } from '../data/labProtocols.js';
 
 /* #/ : the dish, CONNECT, one dish per goal, then arenas, open tasks and what survived. */
 export default function Home() {
@@ -72,6 +73,35 @@ export default function Home() {
       ) : null}
 
       <div className="wrap">
+        <section className="section" aria-labelledby="h-protocols">
+          <header className="section-head">
+            <h2 id="h-protocols">Sent to laboratories</h2>
+            <a className="more" href={href('/protocols')}>
+              All {LAB_PROTOCOLS.length} protocols →
+            </a>
+          </header>
+          <div className="ledger">
+            {LAB_PROTOCOLS.map((p) => (
+              <div key={p.id} className="lrow proto-row" data-ch="checked">
+                <span className="dot" aria-hidden="true" />
+                <a className="lrow-main proto-row-link" href={href('/protocols')}>
+                  <span className="proto-row-title">{p.title}</span>
+                  <span className="demo-tag">{p.shortTag}</span>
+                </a>
+                <Ch ch="checked">{p.status}</Ch>
+                <span className="proto-row-pdfs">
+                  <a className="pdf-pill" href={p.pdfEn} target="_blank" rel="noopener noreferrer">
+                    PDF EN ↗
+                  </a>
+                  <a className="pdf-pill pdf-pill-quiet" href={p.pdfRu} target="_blank" rel="noopener noreferrer">
+                    RU ↗
+                  </a>
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {questions.length ? (
           <section className="section" aria-labelledby="h-arenas">
             <header className="section-head">
