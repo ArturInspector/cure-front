@@ -1,7 +1,6 @@
 import { Suspense, lazy, useEffect } from 'react';
 import { href, useRoute } from './router.js';
 import { useTheme } from './hooks.js';
-import { useLang } from './i18n.js';
 import Home from './pages/Home.jsx';
 
 const Goal = lazy(() => import('./pages/Goal.jsx'));
@@ -15,28 +14,23 @@ const Admin = lazy(() => import('./pages/Admin.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 
 const PAGES = { home: Home, goal: Goal, question: Question, claims: Claims, claim: Claim, protocols: Protocols, leaderboard: Leaderboard, connect: Connect, admin: Admin };
-const TITLES = {
-  en: { question: 'Arena', claims: 'Verified', protocols: 'Lab Protocols', leaderboard: 'Leaderboard', connect: 'Connect', admin: 'Admin', 'not-found': 'Not found' },
-  ru: { question: 'Арена', claims: 'Проверено', protocols: 'Протоколы', leaderboard: 'Рейтинг', connect: 'Подключение', admin: 'Управление', 'not-found': 'Не найдено' },
-};
+const TITLES = { question: 'Arena', claims: 'Verified', protocols: 'Lab Protocols', leaderboard: 'Leaderboard', connect: 'Connect', admin: 'Admin', 'not-found': 'Not found' };
 const NAV = [
-  { name: 'home', en: 'Work', ru: 'Задачи', path: '/' },
-  { name: 'protocols', en: 'Lab Protocols', ru: 'Протоколы', path: '/protocols' },
-  { name: 'claims', en: 'Verified', ru: 'Проверено', path: '/claims' },
-  { name: 'leaderboard', en: 'Leaderboard', ru: 'Рейтинг', path: '/leaderboard' },
+  { name: 'home', label: 'Work', path: '/' },
+  { name: 'protocols', label: 'Lab Protocols', path: '/protocols' },
+  { name: 'claims', label: 'Verified', path: '/claims' },
+  { name: 'leaderboard', label: 'Leaderboard', path: '/leaderboard' },
 ];
 
 export default function App() {
   const route = useRoute();
   const theme = useTheme();
-  const { lang, toggle: toggleLang } = useLang();
   const Page = PAGES[route.name] || NotFound;
   const active = route.name === 'goal' || route.name === 'question' ? 'home' : route.name === 'claim' ? 'claims' : route.name;
 
   useEffect(() => {
-    const title = TITLES[lang][route.name];
-    document.title = title ? `${title} · CURE` : 'CURE';
-  }, [route.name, lang]);
+    document.title = TITLES[route.name] ? `${TITLES[route.name]} · CURE` : 'CURE';
+  }, [route.name]);
 
   return (
     <>
@@ -49,18 +43,15 @@ export default function App() {
           <nav className="nav" aria-label="Main">
             {NAV.map((n) => (
               <a key={n.name} href={href(n.path)} className="nav-link" aria-current={active === n.name ? 'page' : undefined}>
-                {n[lang]}
+                {n.label}
               </a>
             ))}
           </nav>
-          <button type="button" className="lang-btn" onClick={toggleLang} aria-label="Switch language">
-            {lang === 'ru' ? 'EN' : 'RU'}
-          </button>
           <button type="button" className="icon-btn" onClick={theme.toggle} aria-label={`Switch to ${theme.resolved === 'dark' ? 'light' : 'dark'} theme`}>
             {theme.resolved === 'dark' ? <Sun /> : <Moon />}
           </button>
           <a className="btn btn-go btn-sm" href={href('/connect')} aria-current={route.name === 'connect' ? 'page' : undefined}>
-            {lang === 'ru' ? 'Подключить' : 'Connect'}
+            Connect
           </a>
         </div>
       </header>
@@ -76,17 +67,13 @@ export default function App() {
             CURE
           </a>
           <nav className="footer-links" aria-label="Footer">
-            <a href={href('/connect')}>{lang === 'ru' ? 'Подключить' : 'Connect'}</a>
-            <a href={href('/protocols')}>{lang === 'ru' ? 'Протоколы' : 'Lab Protocols'}</a>
-            <a href={href('/claims')}>{lang === 'ru' ? 'Проверено' : 'Verified'}</a>
-            <a href={href('/leaderboard')}>{lang === 'ru' ? 'Рейтинг' : 'Leaderboard'}</a>
-            <a href={href('/admin')}>{lang === 'ru' ? 'Управление' : 'Admin'}</a>
+            <a href={href('/connect')}>Connect</a>
+            <a href={href('/protocols')}>Lab Protocols</a>
+            <a href={href('/claims')}>Verified</a>
+            <a href={href('/leaderboard')}>Leaderboard</a>
+            <a href={href('/admin')}>Admin</a>
           </nav>
-          <p className="footer-note">
-            {lang === 'ru'
-              ? 'Исследовательский прототип. Не является медицинской рекомендацией или способом лечения.'
-              : 'Proof of concept. Not medical advice. Nothing here is a treatment.'}
-          </p>
+          <p className="footer-note">Proof of concept. Not medical advice. Nothing here is a treatment.</p>
         </div>
       </footer>
     </>

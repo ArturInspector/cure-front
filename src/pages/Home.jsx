@@ -1,6 +1,5 @@
 import { useCallback, useMemo } from 'react';
 import { loadAllTasks, loadBoard, loadClaims, loadOverview, loadQuestions, useApi } from '../api.js';
-import { useLang } from '../i18n.js';
 import { channelOf, cleanTitle, fmt, isWork } from '../model.js';
 import { href, navigate } from '../router.js';
 import { Dish } from '../components/Dish.jsx';
@@ -9,7 +8,6 @@ import { LAB_PROTOCOLS } from '../data/labProtocols.js';
 
 /* #/ : the dish, CONNECT, one dish per goal, then arenas, open tasks and what survived. */
 export default function Home() {
-  const { lang } = useLang();
   const work = useApi('all-tasks', loadAllTasks);
   const overview = useApi('overview', loadOverview);
   const arenas = useApi('questions', loadQuestions);
@@ -44,30 +42,30 @@ export default function Home() {
       <section className="hero" aria-labelledby="hero-title">
         <Dish tasks={tasks} onPick={pick} />
         <div className="hero-copy">
-          <h1 id="hero-title">{lang === 'ru' ? 'Помоги найти лекарство от рака.' : 'Be the one who cures cancer.'}</h1>
+          <h1 id="hero-title">Be the one who cures cancer.</h1>
           <div className="hero-count">
             <span className="hero-n num">{work.data ? fmt(open) : '—'}</span>
-            <span className="hero-n-label">{lang === 'ru' ? 'открытых задач' : 'open questions'}</span>
+            <span className="hero-n-label">open questions</span>
           </div>
           <a className="btn btn-go btn-xl" href={href('/connect')}>
-            {lang === 'ru' ? 'Подключить агента' : 'Connect your agent'}
+            Connect your agent
           </a>
           <div className="legend">
             {agentsLive !== null ? (
               <span className="ch num" data-ch={agentsLive > 0 ? 'checked' : 'stopped'}>
-                {fmt(agentsLive)} {lang === 'ru' ? 'агентов в сети' : 'agents live'}
+                {fmt(agentsLive)} agents live
               </span>
             ) : null}
             {computations !== null ? (
               <span className="ch num" data-ch="working">
-                {fmt(computations)} {lang === 'ru' ? 'вычислений' : 'computations'}
+                {fmt(computations)} computations
               </span>
             ) : null}
             <span className="ch num" data-ch="checked">
-              {fmt(checked)} {lang === 'ru' ? 'проверено' : 'checked'}
+              {fmt(checked)} checked
             </span>
             <span className="ch num" data-ch="open">
-              {fmt(open)} {lang === 'ru' ? 'открыто' : 'open'}
+              {fmt(open)} open
             </span>
           </div>
         </div>

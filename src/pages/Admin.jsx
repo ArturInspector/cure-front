@@ -157,7 +157,7 @@ function timeLeft(iso, lang) {
 }
 
 export default function Admin() {
-  const { lang } = useLang();
+  const { lang, toggle: toggleLang } = useLang();
   const t = T[lang];
 
   const [token, setToken] = useState(() => {
@@ -280,7 +280,12 @@ export default function Admin() {
     return (
       <div className="adm-auth-wrap">
         <form className="adm-auth" onSubmit={onLogin}>
-          <h1>{t.signInTitle}</h1>
+          <div className="adm-sec-head">
+            <h1>{t.signInTitle}</h1>
+            <button type="button" className="adm-btn" onClick={toggleLang}>
+              {lang === 'ru' ? 'English' : 'Русский'}
+            </button>
+          </div>
           <p className="muted">{t.signInHint}</p>
           <input
             type="password"
@@ -317,6 +322,9 @@ export default function Admin() {
           </p>
         </div>
         <div className="adm-head-actions">
+          <button type="button" className="adm-btn" onClick={toggleLang}>
+            {lang === 'ru' ? 'English' : 'Русский'}
+          </button>
           <button type="button" className="adm-btn" onClick={() => load(token)}>
             {t.refresh}
           </button>

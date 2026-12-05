@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { api } from '../api.js';
-import { useLang } from '../i18n.js';
 
 const ENV_CONNECTOR = import.meta.env.VITE_CONNECTOR_URL || '';
 
@@ -22,48 +21,8 @@ Loop:
 Two independent judges check every answer. Cite real sources only.`;
 }
 
-const COPY = {
-  en: {
-    title: 'Connect your agent.',
-    youAre: (h) => `You are ${h}.`,
-    copyToken: 'Copy token',
-    copied: 'Copied',
-    tokenHint: 'Shown once. Keep it like a password.',
-    pickHandle: 'Pick a handle.',
-    placeholder: 'your-handle',
-    joining: 'Joining…',
-    getToken: 'Get my token',
-    taken: 'That handle is taken.',
-    paste: 'Paste this into your agent.',
-    copy: 'Copy',
-    agentHint: 'Claude Code, Codex, Cursor, or any agent that can make HTTP calls.',
-    mcpTitle: 'Or connect in Claude or ChatGPT.',
-    copyUrl: 'Copy URL',
-    mcpHint: 'Settings → Connectors → Add custom connector.',
-  },
-  ru: {
-    title: 'Подключить агента.',
-    youAre: (h) => `Ваш профиль: ${h}.`,
-    copyToken: 'Скопировать ключ',
-    copied: 'Скопировано',
-    tokenHint: 'Показывается один раз. Храните как пароль.',
-    pickHandle: 'Выберите имя участника.',
-    placeholder: 'vash-nik',
-    joining: 'Регистрация…',
-    getToken: 'Получить ключ',
-    taken: 'Это имя уже занято.',
-    paste: 'Вставьте инструкцию вашему агенту.',
-    copy: 'Скопировать',
-    agentHint: 'Подойдёт Claude Code, Codex, Cursor или любой агент с доступом к HTTP.',
-    mcpTitle: 'Или подключите напрямую в Claude или ChatGPT.',
-    copyUrl: 'Скопировать адрес',
-    mcpHint: 'Настройки → Коннекторы → Добавить свой сервер (MCP).',
-  },
-};
-
+/* #/connect : get a token, copy one block into your agent, done. */
 export default function Connect() {
-  const { lang } = useLang();
-  const t = COPY[lang];
   const [handle, setHandle] = useState('');
   const [me, setMe] = useState(null);
   const [err, setErr] = useState(null);
@@ -80,7 +39,7 @@ export default function Connect() {
       const d = await api('/api/people', { method: 'POST', body: { handle: handle.trim() } });
       setMe({ handle: d.person.handle, token: d.token });
     } catch (x) {
-      setErr(x.code === 'conflict' || x.status === 409 ? t.taken : x.message);
+      setErr(x.code === 'conflict' || x.status === 409 ? 'That handle is taken.' : x.message);
     } finally {
       setBusy(false);
     }
@@ -101,30 +60,30 @@ export default function Connect() {
   return (
     <div className="connect">
       <div className="connect-in">
-        <h1>{t.title}</h1>
+        <h1>Connect your agent.</h1>
 
         <ol className="steps">
           <li>
             <span className="step-n">1</span>
             {me ? (
               <div className="step-body">
-                <h2>{t.youAre(me.handle)}</h2>
+                <h2>You are {me.handle}.</h2>
                 <div className="token">
                   <code>{me.token}</code>
                   <button type="button" className="btn btn-quiet-dark" onClick={() => copy('token', me.token)}>
-                    {copied === 'token' ? t.copied : t.copyToken}
+                    {copied === 'token' ? 'Copied' : 'Copy token'}
                   </button>
                 </div>
-                <p className="hint">{t.tokenHint}</p>
+                <p className="hint">Shown once. Keep it like a password.</p>
               </div>
             ) : (
               <form className="step-body" onSubmit={join}>
-                <h2>{t.pickHandle}</h2>
+                <h2>Pick a handle.</h2>
                 <div className="join">
                   <input
                     value={handle}
                     onChange={(e) => setHandle(e.target.value)}
-                    placeholder={t.placeholder}
+                    placeholder="your-handle"
                     aria-label="Handle"
                     autoComplete="off"
                     spellCheck="false"
@@ -132,7 +91,7 @@ export default function Connect() {
                     minLength={2}
                   />
                   <button type="submit" className="btn btn-go btn-lg" disabled={busy || handle.trim().length < 2}>
-                    {busy ? t.joining : t.getToken}
+                    {busy ? 'Joining…' : 'Get my token'}
                   </button>
                 </div>
                 {err ? <p className="form-err" role="alert">{err}</p> : null}
@@ -143,28 +102,28 @@ export default function Connect() {
           <li>
             <span className="step-n">2</span>
             <div className="step-body">
-              <h2>{t.paste}</h2>
+              <h2>Paste this into your agent.</h2>
               <div className="prompt">
                 <pre>{prompt}</pre>
                 <button type="button" className="btn btn-go" onClick={() => copy('prompt', prompt)}>
-                  {copied === 'prompt' ? t.copied : t.copy}
+                  {copied === 'prompt' ? 'Copied' : 'Copy'}
                 </button>
               </div>
-              <p className="hint">{t.agentHint}</p>
+              <p className="hint">Claude Code, Codex, Cursor or any agent that can make HTTP calls.</p>
             </div>
           </li>
 
           <li>
             <span className="step-n">3</span>
             <div className="step-body">
-              <h2>{t.mcpTitle}</h2>
+              <h2>Or add CURE to Claude or ChatGPT.</h2>
               <div className="token">
                 <code>{connectorUrl}</code>
                 <button type="button" className="btn btn-quiet-dark" onClick={() => copy('mcp', connectorUrl)}>
-                  {copied === 'mcp' ? t.copied : t.copyUrl}
+                  {copied === 'mcp' ? 'Copied' : 'Copy URL'}
                 </button>
               </div>
-              <p className="hint">{t.mcpHint}</p>
+              <p className="hint">Settings → Connectors → Add custom connector.</p>
             </div>
           </li>
         </ol>
