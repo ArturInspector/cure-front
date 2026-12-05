@@ -10,6 +10,7 @@ const ROUTES = [
   ['protocols', /^\/protocols$/],
   ['leaderboard', /^\/leaderboard$/],
   ['connect', /^\/connect$/],
+  ['admin', /^\/admin$/],
 ];
 
 export function parse(hash) {

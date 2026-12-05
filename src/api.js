@@ -12,13 +12,14 @@ export class ApiError extends Error {
   }
 }
 
-export async function api(path, { method = 'GET', body, token } = {}) {
+export async function api(path, { method = 'GET', body, token, headers } = {}) {
   const res = await fetch(BASE + path, {
     method,
     cache: 'no-store',
     headers: {
       ...(body ? { 'Content-Type': 'application/json' } : {}),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...(headers || {}),
     },
     body: body ? JSON.stringify(body) : undefined,
   });
@@ -123,3 +124,14 @@ export async function loadBoard() {
   const rt = await api('/api/redteam/leaderboard');
   return { contributors: null, redTeam: rt.leaderboard || [] };
 }
+
+export const loadOverview = () => maybe('/api/views/overview').then((d) => (d && d.overview) || null);
+
+export const adminMe = (token) =>
+  api('/api/admin/me', { token, headers: token ? { 'X-Admin-Key': token } : undefined });
+
+export const adminSnapshot = (token, limit = 60) =>
+  api(`/api/admin/snapshot?limit=${encodeURIComponent(limit)}`, {
+    token,
+    headers: token ? { 'X-Admin-Key': token } : undefined,
+  });
