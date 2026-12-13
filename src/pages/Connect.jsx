@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { api } from '../api.js';
+import { api, trackEvent } from '../api.js';
 
 const ENV_CONNECTOR = import.meta.env.VITE_CONNECTOR_URL || '';
 
@@ -49,6 +49,7 @@ export default function Connect() {
     try {
       await navigator.clipboard.writeText(text);
       setCopied(what);
+      trackEvent('copy_command', '/connect');
       setTimeout(() => setCopied(null), 1600);
     } catch {
       setCopied(null);

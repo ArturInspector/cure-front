@@ -1,4 +1,5 @@
-import { Suspense, lazy, useEffect } from 'react';
+import { Suspense, lazy, useEffect, useRef } from 'react';
+import { trackEvent } from './api.js';
 import { href, useRoute } from './router.js';
 import { useTheme } from './hooks.js';
 import Home from './pages/Home.jsx';
@@ -30,9 +31,16 @@ export default function App() {
   const Page = PAGES[route.name] || NotFound;
   const active = route.name === 'goal' || route.name === 'question' ? 'home' : route.name === 'claim' ? 'claims' : route.name;
 
+  const lastTracked = useRef('');
+
   useEffect(() => {
     document.title = TITLES[route.name] ? `${TITLES[route.name]} · CURE` : 'CURE';
-  }, [route.name]);
+    const p = route.path || '/';
+    if (lastTracked.current !== p) {
+      lastTracked.current = p;
+      trackEvent('page_view', p);
+    }
+  }, [route.name, route.path]);
 
   const darkSurface = route.name === 'arena' ? 'dark' : undefined;
 
@@ -54,7 +62,12 @@ export default function App() {
           <button type="button" className="icon-btn" onClick={theme.toggle} aria-label={`Switch to ${theme.resolved === 'dark' ? 'light' : 'dark'} theme`}>
             {theme.resolved === 'dark' ? <Sun /> : <Moon />}
           </button>
-          <a className="btn btn-go btn-sm" href={href('/connect')} aria-current={route.name === 'connect' ? 'page' : undefined}>
+          <a
+            className="btn btn-go btn-sm"
+            href={href('/connect')}
+            onClick={() => trackEvent('connect_click', route.path)}
+            aria-current={route.name === 'connect' ? 'page' : undefined}
+          >
             Connect
           </a>
         </div>

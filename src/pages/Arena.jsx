@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { loadModelArena, useApi } from '../api.js';
+import { loadModelArena, trackEvent, useApi } from '../api.js';
 import { useReducedMotion } from '../hooks.js';
 import { href } from '../router.js';
 
@@ -383,7 +383,7 @@ export default function Arena() {
 
           <footer className="arena-panel-foot is-cta">
             <code className="arena-cmd">$ npx opencure nightwatch</code>
-            <a className="arena-deploy" href={href('/connect')}>
+            <a className="arena-deploy" href={href('/connect')} onClick={() => trackEvent('connect_click', '/arena')}>
               DEPLOY HUNTER →
             </a>
           </footer>

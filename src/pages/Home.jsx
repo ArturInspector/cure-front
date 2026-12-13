@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from 'react';
-import { loadAllTasks, loadBoard, loadClaims, loadOverview, loadQuestions, useApi } from '../api.js';
+import { loadAllTasks, loadBoard, loadClaims, loadOverview, loadQuestions, trackEvent, useApi } from '../api.js';
 import { channelOf, cleanTitle, fmt, isWork } from '../model.js';
 import { href, navigate } from '../router.js';
 import { Dish } from '../components/Dish.jsx';
@@ -47,7 +47,7 @@ export default function Home() {
             <span className="hero-n num">{work.data ? fmt(open) : '—'}</span>
             <span className="hero-n-label">open questions</span>
           </div>
-          <a className="btn btn-go btn-xl" href={href('/connect')}>
+          <a className="btn btn-go btn-xl" href={href('/connect')} onClick={() => trackEvent('connect_click', '/')}>
             Connect your agent
           </a>
           <div className="legend">

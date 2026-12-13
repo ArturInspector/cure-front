@@ -150,3 +150,29 @@ export const adminSnapshot = (token, limit = 60) =>
     token,
     headers: token ? { 'X-Admin-Key': token } : undefined,
   });
+
+export const loadFunnel = (win = 'all') =>
+  maybe(`/api/stats/funnel?window=${encodeURIComponent(win)}`);
+
+/** Non-blocking funnel telemetry (page_view | connect_click | copy_command). */
+export function trackEvent(event = 'page_view', path) {
+  if (typeof window === 'undefined') return;
+  const rawPath =
+    path ||
+    (window.location.hash ? window.location.hash.replace(/^#/, '').split('?')[0] : window.location.pathname) ||
+    '/';
+  const cleanPath = rawPath.startsWith('/') ? rawPath : `/${rawPath}`;
+  if (cleanPath.startsWith('/admin')) return;
+  try {
+    fetch(BASE + '/api/events/visit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        event,
+        path: cleanPath,
+        referrer: document.referrer || '',
+      }),
+      keepalive: true,
+    }).catch(() => {});
+  } catch {}
+}

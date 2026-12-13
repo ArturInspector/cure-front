@@ -1687,6 +1687,21 @@ a.lrow:active {
   border-radius: 12px;
   background: var(--bg-card);
 }
+.adm-funnel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.adm-btn.is-on {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+@media (max-width: 720px) {
+  .adm-funnel-grid {
+    grid-template-columns: 1fr;
+  }
+}
 .adm-table {
   width: 100%;
   border-collapse: collapse;

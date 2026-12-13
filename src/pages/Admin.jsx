@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { adminMe, adminSnapshot, api } from '../api.js';
+import { adminMe, adminSnapshot, api, loadFunnel } from '../api.js';
 import { useLang } from '../i18n.js';
 import { fmt } from '../model.js';
 
@@ -68,6 +68,23 @@ const T = {
     house: 'Админ',
     member: 'Участник',
     updatedAt: (s) => `Обновлено: ${s}`,
+    trafficTitle: 'Трафик и воронка',
+    winLabels: { '24h': '24 ч', '7d': '7 дн', '30d': '30 дн', all: 'Всё время' },
+    uniqVisitors: 'Уники (люди)',
+    viewsBreak: (v) => `просмотров: ${v}`,
+    connectIntent: 'Клики Connect',
+    copyBreak: (c) => `копий команд: ${c}`,
+    convVisitAcc: 'Визит → аккаунт',
+    convVisitClick: (p) => `визит → клик: ${p}%`,
+    convAccAgent: 'Аккаунт → боевой агент',
+    convVerified: (v, a) => `проверено судьёй: ${v} из ${a}`,
+    topRefs: 'Откуда пришли (рефереры)',
+    topPaths: 'Популярные страницы',
+    colHost: 'Источник',
+    colVisitors: 'Уники',
+    colViews: 'Просмотры',
+    colPath: 'Страница',
+    emptyTraffic: 'Живых визитов за выбранное окно пока нет.',
   },
   en: {
     title: 'Control Panel',
@@ -130,6 +147,23 @@ const T = {
     house: 'Admin',
     member: 'Member',
     updatedAt: (s) => `Updated: ${s}`,
+    trafficTitle: 'Traffic & Funnel',
+    winLabels: { '24h': '24h', '7d': '7d', '30d': '30d', all: 'All time' },
+    uniqVisitors: 'Unique visitors',
+    viewsBreak: (v) => `page views: ${v}`,
+    connectIntent: 'Connect clicks',
+    copyBreak: (c) => `commands copied: ${c}`,
+    convVisitAcc: 'Visit → Account',
+    convVisitClick: (p) => `visit → click: ${p}%`,
+    convAccAgent: 'Account → Live agent',
+    convVerified: (v, a) => `judge-verified: ${v} of ${a}`,
+    topRefs: 'Top referrers',
+    topPaths: 'Top pages',
+    colHost: 'Referrer',
+    colVisitors: 'Visitors',
+    colViews: 'Views',
+    colPath: 'Path',
+    emptyTraffic: 'No human visits recorded in this window yet.',
   },
 };
 
@@ -174,6 +208,8 @@ export default function Admin() {
   const [busy, setBusy] = useState(false);
   const [actionBusy, setActionBusy] = useState('');
   const [eventFilter, setEventFilter] = useState('');
+  const [funnelWin, setFunnelWin] = useState('24h');
+  const [funnel, setFunnel] = useState(null);
   const [updatedAt, setUpdatedAt] = useState('');
 
   const logout = useCallback(() => {
@@ -183,15 +219,20 @@ export default function Admin() {
     setToken('');
     setAdmin(null);
     setSnap(null);
+    setFunnel(null);
     setErr('');
   }, []);
 
-  const load = useCallback(async (tok) => {
+  const load = useCallback(async (tok, win = funnelWin) => {
     if (!tok) return;
     try {
-      const res = await adminSnapshot(tok, 80);
+      const [res, funRes] = await Promise.all([
+        adminSnapshot(tok, 80),
+        loadFunnel(win),
+      ]);
       setAdmin(res.admin);
       setSnap(res.snapshot);
+      if (funRes) setFunnel(funRes);
       setErr('');
       setUpdatedAt(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
     } catch (e) {
@@ -202,7 +243,7 @@ export default function Admin() {
         setErr(e.message || 'Error');
       }
     }
-  }, [lang, logout]);
+  }, [lang, logout, funnelWin]);
 
   useEffect(() => {
     if (!token) return undefined;
@@ -363,6 +404,106 @@ export default function Admin() {
           <span className="adm-stat-sub num">{t.queueBreak(fmt(nw.pendingJobs || 0), fmt(nw.claimedJobs || 0))}</span>
         </div>
       </section>
+
+      {funnel ? (
+        <section className="adm-sec">
+          <div className="adm-sec-head">
+            <h2>{t.trafficTitle}</h2>
+            <div className="adm-head-actions">
+              {['24h', '7d', '30d', 'all'].map((w) => (
+                <button
+                  key={w}
+                  type="button"
+                  className={`adm-btn ${funnelWin === w ? 'is-on' : ''}`}
+                  onClick={() => {
+                    setFunnelWin(w);
+                    load(token, w);
+                  }}
+                >
+                  {t.winLabels[w]}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="adm-stats">
+            <div className="adm-stat">
+              <span className="adm-stat-label">{t.uniqVisitors}</span>
+              <strong className="adm-stat-val num">{fmt(funnel.uniqueVisitors || 0)}</strong>
+              <span className="adm-stat-sub num">{t.viewsBreak(fmt(funnel.pageViews || 0))}</span>
+            </div>
+            <div className="adm-stat">
+              <span className="adm-stat-label">{t.connectIntent}</span>
+              <strong className="adm-stat-val num">{fmt(funnel.connectClicks || 0)}</strong>
+              <span className="adm-stat-sub num">{t.copyBreak(fmt(funnel.commandsCopied || 0))}</span>
+            </div>
+            <div className="adm-stat">
+              <span className="adm-stat-label">{t.convVisitAcc}</span>
+              <strong className="adm-stat-val num">
+                {funnel.conversion ? `${funnel.conversion.visitToAccountPct || 0}%` : '0%'}
+              </strong>
+              <span className="adm-stat-sub num">
+                {t.convVisitClick(funnel.conversion ? funnel.conversion.visitToConnectClickPct || 0 : 0)}
+              </span>
+            </div>
+            <div className="adm-stat">
+              <span className="adm-stat-label">{t.convAccAgent}</span>
+              <strong className="adm-stat-val num">
+                {funnel.conversion ? `${funnel.conversion.accountToAgentPct || 0}%` : '0%'}
+              </strong>
+              <span className="adm-stat-sub num">
+                {t.convVerified(fmt(funnel.agentsVerified || 0), fmt(funnel.accountsCreated || 0))}
+              </span>
+            </div>
+          </div>
+
+          {(funnel.topReferrers && funnel.topReferrers.length > 0) || (funnel.topPaths && funnel.topPaths.length > 0) ? (
+            <div className="adm-funnel-grid">
+              <div className="adm-table-wrap">
+                <table className="adm-table">
+                  <thead>
+                    <tr>
+                      <th>{t.colHost}</th>
+                      <th>{t.colVisitors}</th>
+                      <th>{t.colViews}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(funnel.topReferrers || []).map((r) => (
+                      <tr key={r.host}>
+                        <td className="mono">{r.host}</td>
+                        <td className="num">{fmt(r.visitors)}</td>
+                        <td className="num">{fmt(r.views)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="adm-table-wrap">
+                <table className="adm-table">
+                  <thead>
+                    <tr>
+                      <th>{t.colPath}</th>
+                      <th>{t.colViews}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(funnel.topPaths || []).map((p) => (
+                      <tr key={p.path}>
+                        <td className="mono">{p.path}</td>
+                        <td className="num">{fmt(p.views)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ) : (
+            <p className="muted">{t.emptyTraffic}</p>
+          )}
+        </section>
+      ) : null}
 
       {splits.length > 0 || dossiers.length > 0 ? (
         <section className="adm-sec">
