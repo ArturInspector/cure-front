@@ -3,6 +3,7 @@ import { href, useRoute } from './router.js';
 import { useTheme } from './hooks.js';
 import Home from './pages/Home.jsx';
 
+const Arena = lazy(() => import('./pages/Arena.jsx'));
 const Goal = lazy(() => import('./pages/Goal.jsx'));
 const Question = lazy(() => import('./pages/Question.jsx'));
 const Claims = lazy(() => import('./pages/Claims.jsx'));
@@ -13,10 +14,11 @@ const Connect = lazy(() => import('./pages/Connect.jsx'));
 const Admin = lazy(() => import('./pages/Admin.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 
-const PAGES = { home: Home, goal: Goal, question: Question, claims: Claims, claim: Claim, protocols: Protocols, leaderboard: Leaderboard, connect: Connect, admin: Admin };
-const TITLES = { question: 'Arena', claims: 'Verified', protocols: 'Lab Protocols', leaderboard: 'Leaderboard', connect: 'Connect', admin: 'Admin', 'not-found': 'Not found' };
+const PAGES = { home: Home, arena: Arena, goal: Goal, question: Question, claims: Claims, claim: Claim, protocols: Protocols, leaderboard: Leaderboard, connect: Connect, admin: Admin };
+const TITLES = { arena: 'Model Arena', question: 'Arena', claims: 'Verified', protocols: 'Lab Protocols', leaderboard: 'Leaderboard', connect: 'Connect', admin: 'Admin', 'not-found': 'Not found' };
 const NAV = [
   { name: 'home', label: 'Work', path: '/' },
+  { name: 'arena', label: 'Arena', path: '/arena' },
   { name: 'protocols', label: 'Lab Protocols', path: '/protocols' },
   { name: 'claims', label: 'Verified', path: '/claims' },
   { name: 'leaderboard', label: 'Leaderboard', path: '/leaderboard' },
@@ -32,9 +34,11 @@ export default function App() {
     document.title = TITLES[route.name] ? `${TITLES[route.name]} · CURE` : 'CURE';
   }, [route.name]);
 
+  const darkSurface = route.name === 'arena' ? 'dark' : undefined;
+
   return (
     <>
-      <header className="topbar">
+      <header className="topbar" data-surface={darkSurface}>
         <div className="topbar-in">
           <a className="brand" href={href('/')} aria-label="CURE, home">
             <Mark />
@@ -60,7 +64,7 @@ export default function App() {
           <Page route={route} />
         </Suspense>
       </main>
-      <footer className="footer">
+      <footer className="footer" data-surface={darkSurface}>
         <div className="footer-in">
           <a className="brand" href={href('/')}>
             <Mark />

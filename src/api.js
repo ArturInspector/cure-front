@@ -127,6 +127,21 @@ export async function loadBoard() {
 
 export const loadOverview = () => maybe('/api/views/overview').then((d) => (d && d.overview) || null);
 
+/** Live cross-model combat telemetry: physics judge rejections + adversarial groundings + 6OIM pocket runs. */
+export async function loadModelArena() {
+  const [modelsRes, auditsRes, krasRes] = await Promise.all([
+    maybe('/api/leaderboard/models'),
+    maybe('/api/audits?limit=120'),
+    maybe('/api/missions/kras-g12c-4floor-live-v1'),
+  ]);
+  return {
+    models: (modelsRes && modelsRes.models) || [],
+    audits: (auditsRes && auditsRes.audits) || [],
+    krasActivity: (krasRes && krasRes.recentActivity) || [],
+    generatedAt: (modelsRes && modelsRes.generatedAt) || null,
+  };
+}
+
 export const adminMe = (token) =>
   api('/api/admin/me', { token, headers: token ? { 'X-Admin-Key': token } : undefined });
 

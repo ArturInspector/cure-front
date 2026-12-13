@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 
-// Hash routes, so the build is plain static files on any host.
+// Hash routes (plus clean pathname fallback so direct /arena links open Arena immediately).
 const ROUTES = [
   ['home', /^\/$/],
+  ['arena', /^\/arena$/],
   ['goal', /^\/goals\/([^/]+)$/],
   ['question', /^\/questions\/([^/]+)$/],
   ['claims', /^\/claims$/],
@@ -14,7 +15,11 @@ const ROUTES = [
 ];
 
 export function parse(hash) {
-  const raw = (hash || '').replace(/^#/, '') || '/';
+  let raw = (hash || '').replace(/^#/, '');
+  if (!raw && typeof window !== 'undefined' && window.location.pathname && window.location.pathname !== '/') {
+    raw = window.location.pathname + (window.location.search || '');
+  }
+  if (!raw) raw = '/';
   const [path, qs = ''] = raw.split('?');
   for (const [name, re] of ROUTES) {
     const m = path.match(re);
