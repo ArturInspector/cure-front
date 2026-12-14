@@ -254,16 +254,48 @@ export function drawShareCard(canvas, item, total) {
   const padR = 80;
   const leftMaxW = 810;
 
-  // Top bar
-  c.fillStyle = '#38e08f';
-  c.fillRect(padL, 64, 12, 12);
+  // Top bar — OpenCure Colony Reticle Logo (#3)
+  const lx = padL + 15;
+  const ly = 70;
+  const lr = 14.5;
+  c.strokeStyle = '#f1f4f8';
+  c.lineWidth = 2.2;
+  c.beginPath();
+  c.arc(lx, ly, lr, 0, Math.PI * 2);
+  c.stroke();
+  c.beginPath();
+  c.moveTo(lx, ly - lr);
+  c.lineTo(lx, ly - lr + 3.6);
+  c.moveTo(lx, ly + lr);
+  c.lineTo(lx, ly + lr - 3.6);
+  c.moveTo(lx - lr, ly);
+  c.lineTo(lx - lr + 3.6, ly);
+  c.moveTo(lx + lr, ly);
+  c.lineTo(lx + lr - 3.6, ly);
+  c.stroke();
+  const logoDots = [
+    [0, 0, '#38e08f'],
+    [-7.2, -2.4, '#38e08f'],
+    [5.4, -5.5, '#38e08f'],
+    [2.1, 7.4, '#38e08f'],
+    [-2.1, -7.8, '#f1f4f8'],
+    [-5.4, 5.4, '#f1f4f8'],
+    [7.4, 2.0, '#f1f4f8'],
+  ];
+  for (const [dx, dy, col] of logoDots) {
+    c.fillStyle = col;
+    c.beginPath();
+    c.arc(lx + dx, ly + dy, 2.2, 0, Math.PI * 2);
+    c.fill();
+  }
+
   c.font = '600 20px ui-monospace, SFMono-Regular, Menlo, monospace';
   c.fillStyle = '#f1f4f7';
-  c.fillText('OPENCURE', padL + 26, 77);
+  c.fillText('OPENCURE', padL + 40, 77);
   const bw = c.measureText('OPENCURE').width;
   c.font = '500 20px ui-monospace, SFMono-Regular, Menlo, monospace';
   c.fillStyle = 'rgba(220, 230, 242, 0.65)';
-  c.fillText(`  /  @${row.handle}`, padL + 26 + bw, 77);
+  c.fillText(`  /  @${row.handle}`, padL + 40 + bw, 77);
 
   c.textAlign = 'right';
   c.fillStyle = 'rgba(200, 212, 228, 0.46)';

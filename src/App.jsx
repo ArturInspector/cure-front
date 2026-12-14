@@ -107,10 +107,18 @@ export default function App() {
 
 export function Mark() {
   return (
-    <svg className="mark" viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="6.6" fill="none" stroke="currentColor" strokeOpacity="0.4" strokeWidth="1.6" />
-      <path d="M12 1.8v4M12 18.2v4M1.8 12h4M18.2 12h4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-      <circle cx="12" cy="12" r="2.6" fill="var(--go)" />
+    <svg className="mark" viewBox="0 0 256 256" aria-hidden="true">
+      <rect width="256" height="256" rx="54" fill="#07090c" />
+      <rect x="4" y="4" width="248" height="248" rx="50" fill="none" stroke="#ffffff" strokeOpacity="0.12" strokeWidth="8" />
+      <circle cx="128" cy="128" r="88" fill="none" stroke="#f1f4f8" strokeWidth="14" />
+      <path d="M128 40v20M128 196v20M40 128h20M196 128h20" stroke="#f1f4f8" strokeWidth="13" strokeLinecap="butt" />
+      <circle cx="126" cy="128" r="14.5" fill="#38e08f" />
+      <circle cx="81" cy="113" r="14.5" fill="#38e08f" />
+      <circle cx="161" cy="94" r="14.5" fill="#38e08f" />
+      <circle cx="140" cy="174" r="14.5" fill="#38e08f" />
+      <circle cx="114" cy="79" r="14" fill="#f1f4f8" />
+      <circle cx="93" cy="161" r="14" fill="#f1f4f8" />
+      <circle cx="173" cy="140" r="14" fill="#f1f4f8" />
     </svg>
   );
 }
