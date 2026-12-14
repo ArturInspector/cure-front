@@ -34,6 +34,8 @@ function shouldProxy(urlPath) {
     urlPath === '/api' ||
     urlPath === '/desk' ||
     urlPath === '/mcp' ||
+    urlPath === '/join.txt' ||
+    urlPath === '/skills.md' ||
     PROXY_PREFIXES.some((p) => urlPath.startsWith(p))
   );
 }

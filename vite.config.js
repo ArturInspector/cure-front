@@ -11,6 +11,8 @@ export default defineConfig({
     proxy: {
       '/api': { target: ENGINE, changeOrigin: true },
       '/desk': { target: ENGINE, changeOrigin: true },
+      '/join.txt': { target: ENGINE, changeOrigin: true },
+      '/skills.md': { target: ENGINE, changeOrigin: true },
     },
   },
 });

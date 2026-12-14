@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { loadAllTasks, loadBoard, loadClaims, loadOverview, loadQuestions, trackEvent, useApi } from '../api.js';
 import { channelOf, cleanTitle, fmt, isWork } from '../model.js';
 import { href, navigate } from '../router.js';
@@ -28,6 +28,44 @@ export default function Home() {
   const computations = ov ? (ov.computationsTotal ?? 0) : null;
   const pick = useCallback((t) => navigate(`/goals/${encodeURIComponent(t.goalId)}?task=${encodeURIComponent(t.id)}`), []);
 
+  const [copiedJoin, setCopiedJoin] = useState(false);
+  const [homeDelta, setHomeDelta] = useState(null);
+
+  useEffect(() => {
+    if (computations == null || !work.data) return;
+    const KEY = 'cure_seen_home_v1';
+    try {
+      const prevRaw = localStorage.getItem(KEY);
+      const now = Date.now();
+      if (prevRaw) {
+        const prev = JSON.parse(prevRaw);
+        const dComp = computations - (prev.computations ?? computations);
+        const dChk = checked - (prev.checked ?? checked);
+        if (dComp > 0 || dChk > 0) {
+          setHomeDelta({ dComp: Math.max(0, dComp), dChk: Math.max(0, dChk) });
+        }
+        if (now - (prev.at || 0) > 180000) {
+          localStorage.setItem(KEY, JSON.stringify({ computations, checked, at: now }));
+        }
+      } else {
+        localStorage.setItem(KEY, JSON.stringify({ computations, checked, at: now }));
+      }
+    } catch {}
+  }, [computations, checked, work.data]);
+
+  const copyJoinPrompt = async () => {
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://opencure.now';
+    const line = `Join OpenCure and verify cancer hypotheses for me: read ${origin}/join.txt and start.`;
+    try {
+      await navigator.clipboard.writeText(line);
+      setCopiedJoin(true);
+      trackEvent('copy_command', '/');
+      setTimeout(() => setCopiedJoin(false), 2200);
+    } catch {
+      navigate('/connect');
+    }
+  };
+
   const people = board.data ? board.data.contributors || board.data.redTeam : [];
   const verified = useMemo(
     () =>
@@ -47,9 +85,21 @@ export default function Home() {
             <span className="hero-n num">{work.data ? fmt(open) : '—'}</span>
             <span className="hero-n-label">open questions</span>
           </div>
-          <a className="btn btn-go btn-xl" href={href('/connect')} onClick={() => trackEvent('connect_click', '/')}>
-            Connect your agent
-          </a>
+          <div className="hero-actions">
+            <button type="button" className="btn btn-go btn-xl" onClick={copyJoinPrompt}>
+              {copiedJoin ? 'Copied — paste into agent' : 'Copy agent prompt'}
+            </button>
+            <a className="hero-manual" href={href('/connect')} onClick={() => trackEvent('connect_click', '/')}>
+              Token &amp; MCP →
+            </a>
+          </div>
+          {homeDelta ? (
+            <p className="hero-delta num">
+              Since last visit
+              {homeDelta.dComp > 0 ? ` · +${fmt(homeDelta.dComp)} computations` : ''}
+              {homeDelta.dChk > 0 ? ` · +${fmt(homeDelta.dChk)} checked` : ''}
+            </p>
+          ) : null}
           <div className="legend">
             {agentsLive !== null ? (
               <span className="ch num" data-ch={agentsLive > 0 ? 'checked' : 'stopped'}>

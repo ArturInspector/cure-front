@@ -369,9 +369,32 @@ button {
   font-size: 18px;
   color: rgb(241 244 248 / 0.7);
 }
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+}
+.hero-manual {
+  font-size: 15px;
+  font-weight: 600;
+  color: rgb(241 244 248 / 0.68);
+  text-decoration: none;
+  padding: 8px 0;
+  white-space: nowrap;
+}
+.hero-manual:hover {
+  color: #fff;
+}
+.hero-delta {
+  margin: -10px 0 -6px;
+  font-size: 14px;
+  color: #5cf2a6;
+}
 .legend {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 10px 20px;
 }
 .legend .ch,
 .dish-tip .ch {
@@ -1139,6 +1162,75 @@ a.lrow:active {
 }
 .person-row .handle {
   font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.board-since {
+  margin: -14px 0 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--c-checked);
+}
+.delta-pill {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--c-checked);
+  background: color-mix(in srgb, var(--c-checked) 12%, transparent);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.card-btn {
+  flex: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 140ms var(--ease), color 140ms var(--ease);
+}
+.card-btn:hover {
+  background: var(--bg-soft);
+  color: var(--fg);
+}
+.card-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgb(0 0 0 / 0.62);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  animation: fade 160ms var(--ease) both;
+}
+.card-modal {
+  width: min(760px, 100%);
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.card-preview {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  border-radius: 12px;
+  background: var(--slide);
+}
+.card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.card-close {
+  margin-left: auto;
 }
 .person-detail {
   font-size: 14px;
