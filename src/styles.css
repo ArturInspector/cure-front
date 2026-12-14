@@ -2611,3 +2611,461 @@ a.lrow:active {
     gap: 8px;
   }
 }
+
+/* ==========================================================================
+   CONTRIBUTOR PROFILE (#/u/:handle & /u/:handle) + GITHUB CONTRIBUTION BAR
+   ========================================================================== */
+.avatar-link {
+  display: inline-flex;
+  flex: none;
+  text-decoration: none;
+  border-radius: 50%;
+}
+
+.leader-handle-link,
+.handle-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.leader-handle-link:hover,
+.handle-link:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.contrib-page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.contrib-back {
+  align-self: flex-start;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg-muted);
+  text-decoration: none;
+  margin-bottom: -10px;
+}
+
+.contrib-back:hover {
+  color: var(--fg);
+}
+
+.contrib-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 22px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.contrib-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.contrib-identity h1 {
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.contrib-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.contrib-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fg-muted);
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+}
+
+.contrib-pill.is-rank {
+  color: var(--c-checked);
+  background: color-mix(in srgb, var(--c-checked) 12%, transparent);
+  border-color: color-mix(in srgb, var(--c-checked) 28%, transparent);
+}
+
+.contrib-pill.is-streak {
+  color: #39d353;
+  background: rgb(57 211 83 / 0.12);
+  border-color: rgb(57 211 83 / 0.28);
+}
+
+.contrib-bio {
+  margin: 2px 0 0;
+  font-size: 15.5px;
+  line-height: 1.48;
+  max-width: 780px;
+}
+
+.contrib-score-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.contrib-score {
+  font-size: clamp(36px, 4.4vw, 54px);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+
+.contrib-score-lbl {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fg-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+/* GitHub-Style 53-Week × 7-Day Emerald Contribution Bar */
+.gh-card {
+  background: #0d1117;
+  color: #e6edf3;
+  border-radius: 10px;
+  padding: 16px 18px 18px;
+  border: 1px solid #21262d;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gh-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.gh-total {
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: #e6edf3;
+  margin: 0;
+}
+
+.gh-streak {
+  font-size: 12.5px;
+  color: #8b949e;
+}
+
+.gh-box {
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  padding: 14px 16px 11px;
+  background: #0d1117;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gh-scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.gh-svg {
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+  display: block;
+}
+
+.gh-month {
+  font: 400 10.5px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+  fill: #e6edf3;
+}
+
+.gh-dow {
+  font: 400 10px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+  fill: #e6edf3;
+}
+
+.gh-cell {
+  cursor: pointer;
+  transition: stroke 100ms ease;
+}
+
+.gh-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-left: 32px;
+  font-size: 12px;
+  color: #8b949e;
+}
+
+.gh-foot-note {
+  color: #8b949e;
+}
+
+.gh-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #8b949e;
+}
+
+.gh-legend span {
+  margin: 0 3px;
+}
+
+.gh-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+  border: 1px solid rgb(255 255 255 / 0.05);
+}
+
+/* Compact 4-metric strip */
+.contrib-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.contrib-kpi {
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-right: 1px solid var(--line);
+}
+
+.contrib-kpi:first-child {
+  padding-left: 0;
+}
+
+.contrib-kpi:last-child {
+  border-right: 0;
+}
+
+.contrib-kpi strong {
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.contrib-kpi strong.is-em {
+  color: var(--c-checked);
+}
+
+.contrib-kpi strong.is-cr {
+  color: var(--c-refuted);
+}
+
+.contrib-kpi span {
+  font-size: 13px;
+  color: var(--fg-muted);
+}
+
+.contrib-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contrib-sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.contrib-sec-head h2 {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.contrib-mission-row {
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.contrib-mission-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.contrib-mission-cancer {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--fg);
+  text-transform: capitalize;
+}
+
+.contrib-mission-sub {
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contrib-share {
+  width: 230px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contrib-share-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+}
+
+.contrib-share-top b {
+  color: var(--c-checked);
+}
+
+.contrib-share-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+
+.contrib-share-track i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #26a641;
+}
+
+.contrib-ev-row {
+  align-items: flex-start;
+  padding: 14px 8px;
+}
+
+.contrib-ev-tag {
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-top: 2px;
+}
+
+.contrib-ev-tag.is-survived {
+  color: var(--c-checked);
+  background: color-mix(in srgb, var(--c-checked) 13%, transparent);
+}
+
+.contrib-ev-tag.is-killed {
+  color: var(--c-refuted);
+  background: color-mix(in srgb, var(--c-refuted) 13%, transparent);
+}
+
+.contrib-ev-tag.is-eliminated {
+  color: var(--fg-muted);
+  background: var(--bg-soft);
+}
+
+.contrib-ev-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.contrib-ev-main strong {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.contrib-ev-main p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--fg-muted);
+  line-height: 1.4;
+}
+
+.contrib-ev-date {
+  flex: none;
+  font-size: 13px;
+  padding-top: 3px;
+}
+
+.contrib-ev-proof {
+  flex: none;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--fg);
+  padding-top: 3px;
+}
+
+.contrib-ev-proof:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+  .contrib-head {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .contrib-score-col {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding-top: 8px;
+  }
+  .contrib-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .contrib-kpi:nth-child(2) {
+    border-right: 0;
+  }
+  .contrib-kpi:nth-child(1),
+  .contrib-kpi:nth-child(2) {
+    border-bottom: 1px solid var(--line);
+  }
+  .contrib-kpi:nth-child(3) {
+    padding-left: 0;
+  }
+  .contrib-mission-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .contrib-share {
+    width: 100%;
+  }
+  .gh-foot {
+    padding-left: 0;
+  }
+}

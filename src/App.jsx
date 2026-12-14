@@ -5,6 +5,7 @@ import { useTheme } from './hooks.js';
 import Home from './pages/Home.jsx';
 
 const Arena = lazy(() => import('./pages/Arena.jsx'));
+const Contributor = lazy(() => import('./pages/Contributor.jsx'));
 const Goal = lazy(() => import('./pages/Goal.jsx'));
 const Question = lazy(() => import('./pages/Question.jsx'));
 const Claims = lazy(() => import('./pages/Claims.jsx'));
@@ -15,8 +16,8 @@ const Connect = lazy(() => import('./pages/Connect.jsx'));
 const Admin = lazy(() => import('./pages/Admin.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 
-const PAGES = { home: Home, arena: Arena, goal: Goal, question: Question, claims: Claims, claim: Claim, protocols: Protocols, leaderboard: Leaderboard, connect: Connect, admin: Admin };
-const TITLES = { arena: 'Model Arena', question: 'Arena', claims: 'Verified', protocols: 'Lab Protocols', leaderboard: 'Leaderboard', connect: 'Connect', admin: 'Admin', 'not-found': 'Not found' };
+const PAGES = { home: Home, arena: Arena, contributor: Contributor, goal: Goal, question: Question, claims: Claims, claim: Claim, protocols: Protocols, leaderboard: Leaderboard, connect: Connect, admin: Admin };
+const TITLES = { arena: 'Model Arena', contributor: 'Contributor', question: 'Arena', claims: 'Verified', protocols: 'Lab Protocols', leaderboard: 'Leaderboard', connect: 'Connect', admin: 'Admin', 'not-found': 'Not found' };
 const NAV = [
   { name: 'home', label: 'Work', path: '/' },
   { name: 'arena', label: 'Arena', path: '/arena' },
@@ -29,7 +30,14 @@ export default function App() {
   const route = useRoute();
   const theme = useTheme();
   const Page = PAGES[route.name] || NotFound;
-  const active = route.name === 'goal' || route.name === 'question' ? 'home' : route.name === 'claim' ? 'claims' : route.name;
+  const active =
+    route.name === 'goal' || route.name === 'question'
+      ? 'home'
+      : route.name === 'claim'
+      ? 'claims'
+      : route.name === 'contributor'
+      ? 'leaderboard'
+      : route.name;
 
   const lastTracked = useRef('');
 

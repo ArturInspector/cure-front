@@ -143,6 +143,20 @@ export async function loadContributorStories() {
 
 export const loadOverview = () => maybe('/api/views/overview').then((d) => (d && d.overview) || null);
 
+/** Pulls full profile for a contributor (/u/:handle): impact, leaderboard standing, and timestamped audits. */
+export async function loadContributorProfile(handle) {
+  const [impact, board, auditsRes] = await Promise.all([
+    maybe(`/api/contributors/${encodeURIComponent(handle)}`),
+    loadBoard(),
+    maybe('/api/audits?limit=120'),
+  ]);
+  return {
+    impact,
+    board,
+    audits: (auditsRes && auditsRes.audits) || [],
+  };
+}
+
 /** Live cross-model combat telemetry: physics judge rejections + adversarial groundings + 6OIM pocket runs. */
 export async function loadModelArena() {
   const [modelsRes, auditsRes, krasRes] = await Promise.all([
