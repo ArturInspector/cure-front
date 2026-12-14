@@ -1161,10 +1161,56 @@ a.lrow:active {
   }
 }
 .person-row .handle {
-  font-weight: 600;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
   gap: 8px;
+}
+.leader-story {
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+  max-width: 780px;
+}
+.person-row.is-story-row {
+  align-items: flex-start;
+  padding: 16px 8px;
+}
+.person-row.is-story-row .lrow-rank {
+  padding-top: 8px;
+}
+.person-row.is-story-row .score,
+.person-row.is-story-row .card-btn {
+  align-self: center;
+}
+.person-story-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.handle-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.person-story-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.42;
+  color: var(--fg-muted);
+}
+.story-found {
+  color: var(--fg);
+  font-weight: 500;
+}
+.story-killed {
+  color: var(--c-refuted);
+  font-weight: 500;
+}
+.story-impact {
+  color: var(--fg-muted);
 }
 .board-since {
   margin: -14px 0 20px;
