@@ -1,5 +1,6 @@
 import { LAB_PROTOCOLS } from '../data/labProtocols.js';
 import { Ch } from '../components/ui.jsx';
+import { href } from '../router.js';
 
 export default function Protocols() {
   return (
@@ -15,6 +16,18 @@ export default function Protocols() {
           </p>
         </div>
       </header>
+
+      <div className="sponsor-strip sponsor-strip-top">
+        <div className="sponsor-strip-copy">
+          <strong>Need wet-lab funding to run these on living cells</strong>
+          <span className="muted num">
+            $12k–$20k per CRO / robotic workcell screen · raw files &amp; negative outcomes published under CC0
+          </span>
+        </div>
+        <a className="btn btn-go btn-sm" href={href('/sponsor')}>
+          Sponsor a protocol →
+        </a>
+      </div>
 
       <div className="proto-list">
         {LAB_PROTOCOLS.map((p, idx) => (

@@ -181,6 +181,17 @@ export default function Home() {
               </div>
             ))}
           </div>
+          <div className="sponsor-strip">
+            <div className="sponsor-strip-copy">
+              <strong>Fund physical wet-lab runs</strong>
+              <span className="muted num">
+                {LAB_PROTOCOLS.length} signed oncology SOWs · $12k–$20k per screen · 100% open CC0 raw data
+              </span>
+            </div>
+            <a className="btn btn-go btn-sm" href={href('/sponsor')}>
+              Sponsor wet lab →
+            </a>
+          </div>
         </section>
 
         {questions.length ? (

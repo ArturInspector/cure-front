@@ -11,17 +11,19 @@ const Question = lazy(() => import('./pages/Question.jsx'));
 const Claims = lazy(() => import('./pages/Claims.jsx'));
 const Claim = lazy(() => import('./pages/Claim.jsx'));
 const Protocols = lazy(() => import('./pages/Protocols.jsx'));
+const Sponsor = lazy(() => import('./pages/Sponsor.jsx'));
 const Leaderboard = lazy(() => import('./pages/Leaderboard.jsx'));
 const Connect = lazy(() => import('./pages/Connect.jsx'));
 const Admin = lazy(() => import('./pages/Admin.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 
-const PAGES = { home: Home, arena: Arena, contributor: Contributor, goal: Goal, question: Question, claims: Claims, claim: Claim, protocols: Protocols, leaderboard: Leaderboard, connect: Connect, admin: Admin };
-const TITLES = { arena: 'Model Arena', contributor: 'Contributor', question: 'Arena', claims: 'Verified', protocols: 'Lab Protocols', leaderboard: 'Leaderboard', connect: 'Connect', admin: 'Admin', 'not-found': 'Not found' };
+const PAGES = { home: Home, arena: Arena, contributor: Contributor, goal: Goal, question: Question, claims: Claims, claim: Claim, protocols: Protocols, sponsor: Sponsor, leaderboard: Leaderboard, connect: Connect, admin: Admin };
+const TITLES = { arena: 'Model Arena', contributor: 'Contributor', question: 'Arena', claims: 'Verified', protocols: 'Lab Protocols', sponsor: 'Sponsor Wet Lab', leaderboard: 'Leaderboard', connect: 'Connect', admin: 'Admin', 'not-found': 'Not found' };
 const NAV = [
   { name: 'home', label: 'Work', path: '/' },
   { name: 'arena', label: 'Arena', path: '/arena' },
   { name: 'protocols', label: 'Lab Protocols', path: '/protocols' },
+  { name: 'sponsor', label: 'Sponsor', path: '/sponsor' },
   { name: 'claims', label: 'Verified', path: '/claims' },
   { name: 'leaderboard', label: 'Leaderboard', path: '/leaderboard' },
 ];
@@ -94,6 +96,7 @@ export default function App() {
           <nav className="footer-links" aria-label="Footer">
             <a href={href('/connect')}>Connect</a>
             <a href={href('/protocols')}>Lab Protocols</a>
+            <a href={href('/sponsor')}>Sponsor</a>
             <a href={href('/claims')}>Verified</a>
             <a href={href('/leaderboard')}>Leaderboard</a>
             <a href={href('/admin')}>Admin</a>

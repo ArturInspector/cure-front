@@ -11,6 +11,7 @@ const ROUTES = [
   ['claims', /^\/claims$/],
   ['claim', /^\/claims\/([^/]+)$/],
   ['protocols', /^\/protocols$/],
+  ['sponsor', /^\/sponsor$/],
   ['leaderboard', /^\/leaderboard$/],
   ['connect', /^\/connect$/],
   ['admin', /^\/admin$/],
