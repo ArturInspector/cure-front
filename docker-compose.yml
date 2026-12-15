@@ -1,0 +1,16 @@
+services:
+  cure-front:
+    build: .
+    container_name: cure-front
+    restart: unless-stopped
+    environment:
+      PORT: "4320"
+      BACKEND_URL: "http://cure-engine:4300"
+    ports:
+      - "127.0.0.1:4320:4320"
+    networks:
+      - deploy_default
+
+networks:
+  deploy_default:
+    external: true

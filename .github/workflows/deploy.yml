@@ -1,0 +1,39 @@
+name: Deploy cure-front to VPS
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-cure-front
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.2.1
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: 22
+          script_stop: true
+          script: |
+            set -euo pipefail
+            cd /opt/cure-front
+            git fetch origin main
+            git reset --hard origin/main
+            docker compose up -d --build --remove-orphans
+            for i in $(seq 1 20); do
+              if curl -sf http://127.0.0.1:4320/healthz >/dev/null; then
+                echo "cure-front healthy!"
+                exit 0
+              fi
+              sleep 1
+            done
+            docker logs --tail 40 cure-front
+            exit 1
