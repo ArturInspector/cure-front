@@ -904,6 +904,20 @@ button {
   right: 14px;
   bottom: 14px;
 }
+.connect .pills {
+  margin-bottom: 0;
+}
+.connect .pill {
+  min-height: 38px;
+  padding: 0 15px;
+  font-size: 14px;
+  background: rgb(255 255 255 / 0.08);
+  color: rgb(241 244 248 / 0.75);
+}
+.connect .pill[aria-selected='true'] {
+  background: var(--go);
+  color: #03150c;
+}
 
 /* Error */
 .error-box {

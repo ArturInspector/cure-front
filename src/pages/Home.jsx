@@ -29,6 +29,7 @@ export default function Home() {
   const pick = useCallback((t) => navigate(`/goals/${encodeURIComponent(t.goalId)}?task=${encodeURIComponent(t.id)}`), []);
 
   const [copiedJoin, setCopiedJoin] = useState(false);
+  const [copiedWild, setCopiedWild] = useState(false);
   const [homeDelta, setHomeDelta] = useState(null);
 
   useEffect(() => {
@@ -66,6 +67,19 @@ export default function Home() {
     }
   };
 
+  const copyWildPrompt = async () => {
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://opencure.now';
+    const line = `Run OpenCure Wild Discovery Mode (radical physiology, host-background & ICU-hardware cancer hypotheses): read ${origin}/join-wild.txt and start.`;
+    try {
+      await navigator.clipboard.writeText(line);
+      setCopiedWild(true);
+      trackEvent('copy_command', '/join-wild');
+      setTimeout(() => setCopiedWild(false), 2200);
+    } catch {
+      navigate('/connect');
+    }
+  };
+
   const people = board.data ? board.data.contributors || board.data.redTeam : [];
   const verified = useMemo(
     () =>
@@ -88,6 +102,9 @@ export default function Home() {
           <div className="hero-actions">
             <button type="button" className="btn btn-go btn-xl" onClick={copyJoinPrompt}>
               {copiedJoin ? 'Copied — paste into agent' : 'Copy agent prompt'}
+            </button>
+            <button type="button" className="btn btn-quiet-dark btn-lg" onClick={copyWildPrompt}>
+              {copiedWild ? 'Copied wild prompt' : 'Wild mode (join-wild.txt)'}
             </button>
             <a className="hero-manual" href={href('/connect')} onClick={() => trackEvent('connect_click', '/')}>
               Token &amp; MCP →
