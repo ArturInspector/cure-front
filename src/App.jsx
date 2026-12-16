@@ -5,6 +5,7 @@ import { useTheme } from './hooks.js';
 import Home from './pages/Home.jsx';
 
 const Arena = lazy(() => import('./pages/Arena.jsx'));
+const Wild = lazy(() => import('./pages/Wild.jsx'));
 const Contributor = lazy(() => import('./pages/Contributor.jsx'));
 const Goal = lazy(() => import('./pages/Goal.jsx'));
 const Question = lazy(() => import('./pages/Question.jsx'));
@@ -17,15 +18,16 @@ const Connect = lazy(() => import('./pages/Connect.jsx'));
 const Admin = lazy(() => import('./pages/Admin.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 
-const PAGES = { home: Home, arena: Arena, contributor: Contributor, goal: Goal, question: Question, claims: Claims, claim: Claim, protocols: Protocols, sponsor: Sponsor, leaderboard: Leaderboard, connect: Connect, admin: Admin };
-const TITLES = { arena: 'Model Arena', contributor: 'Contributor', question: 'Arena', claims: 'Verified', protocols: 'Lab Protocols', sponsor: 'Sponsor Wet Lab', leaderboard: 'Leaderboard', connect: 'Connect', admin: 'Admin', 'not-found': 'Not found' };
+const PAGES = { home: Home, arena: Arena, wild: Wild, contributor: Contributor, goal: Goal, question: Question, claims: Claims, claim: Claim, protocols: Protocols, sponsor: Sponsor, leaderboard: Leaderboard, connect: Connect, admin: Admin };
+const TITLES = { arena: 'Model Arena', wild: 'What If', contributor: 'Contributor', question: 'Arena', claims: 'Verified', protocols: 'Lab Protocols', sponsor: 'Sponsor Wet Lab', leaderboard: 'Leaderboard', connect: 'Connect', admin: 'Admin', 'not-found': 'Not found' };
 const NAV = [
   { name: 'home', label: 'Work', path: '/' },
   { name: 'arena', label: 'Arena', path: '/arena' },
-  { name: 'protocols', label: 'Lab Protocols', path: '/protocols' },
+  { name: 'wild', label: 'What If', path: '/wild' },
+  { name: 'protocols', label: 'Lab Protocols', mobileLabel: 'Protocols', path: '/protocols' },
   { name: 'sponsor', label: 'Sponsor', path: '/sponsor' },
   { name: 'claims', label: 'Verified', path: '/claims' },
-  { name: 'leaderboard', label: 'Leaderboard', path: '/leaderboard' },
+  { name: 'leaderboard', label: 'Leaderboard', mobileLabel: 'Board', path: '/leaderboard' },
 ];
 
 export default function App() {
@@ -52,7 +54,7 @@ export default function App() {
     }
   }, [route.name, route.path]);
 
-  const darkSurface = route.name === 'arena' ? 'dark' : undefined;
+  const darkSurface = route.name === 'arena' || route.name === 'wild' ? 'dark' : undefined;
 
   return (
     <>
@@ -65,7 +67,14 @@ export default function App() {
           <nav className="nav" aria-label="Main">
             {NAV.map((n) => (
               <a key={n.name} href={href(n.path)} className="nav-link" aria-current={active === n.name ? 'page' : undefined}>
-                {n.label}
+                {n.mobileLabel ? (
+                  <>
+                    <span className="nav-lbl-desk">{n.label}</span>
+                    <span className="nav-lbl-mob">{n.mobileLabel}</span>
+                  </>
+                ) : (
+                  n.label
+                )}
               </a>
             ))}
           </nav>
@@ -87,23 +96,25 @@ export default function App() {
           <Page route={route} />
         </Suspense>
       </main>
-      <footer className="footer" data-surface={darkSurface}>
-        <div className="footer-in">
-          <a className="brand" href={href('/')}>
-            <Mark />
-            CURE
-          </a>
-          <nav className="footer-links" aria-label="Footer">
-            <a href={href('/connect')}>Connect</a>
-            <a href={href('/protocols')}>Lab Protocols</a>
-            <a href={href('/sponsor')}>Sponsor</a>
-            <a href={href('/claims')}>Verified</a>
-            <a href={href('/leaderboard')}>Leaderboard</a>
-            <a href={href('/admin')}>Admin</a>
-          </nav>
-          <p className="footer-note">Proof of concept. Not medical advice. Nothing here is a treatment.</p>
-        </div>
-      </footer>
+      {route.name !== 'wild' && (
+        <footer className="footer" data-surface={darkSurface}>
+          <div className="footer-in">
+            <a className="brand" href={href('/')}>
+              <Mark />
+              CURE
+            </a>
+            <nav className="footer-links" aria-label="Footer">
+              <a href={href('/connect')}>Connect</a>
+              <a href={href('/protocols')}>Lab Protocols</a>
+              <a href={href('/sponsor')}>Sponsor</a>
+              <a href={href('/claims')}>Verified</a>
+              <a href={href('/leaderboard')}>Leaderboard</a>
+              <a href={href('/admin')}>Admin</a>
+            </nav>
+            <p className="footer-note">Proof of concept. Not medical advice. Nothing here is a treatment.</p>
+          </div>
+        </footer>
+      )}
     </>
   );
 }
