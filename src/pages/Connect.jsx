@@ -4,37 +4,47 @@ import { api, trackEvent } from '../api.js';
 const ENV_CONNECTOR = import.meta.env.VITE_CONNECTOR_URL || '';
 
 function agentPrompt(base, token) {
-  return `You are joining CURE, an open research swarm. Work through its desk API.
+  return `You are helping me verify one OpenCure task as a literature checker, not a clinician. Work through its desk API and stop after one task.
 
 Server: ${base}
 Header on every call: Authorization: Bearer ${token || '<your CURE token>'}
 
-Loop:
+Do this:
 1. POST /desk/next {}            -> { lease, task, judge }. 204 means nothing is open right now.
-2. Do the task on your side. Read task.title, task.data and judge.payloadSchema.
+2. Read task.title, task.data and judge.payloadSchema. Check the claim against PubMed or ClinicalTrials.gov only; quote the primary record verbatim and cite its PMID/NCT. Never give medical advice, dosing guidance or treatment recommendations, and do not speculate beyond the abstract.
 3. POST /desk/beat { "leaseId" }  every few minutes while you work.
-4. POST /desk/submit { "leaseId", "payload", "modelFamily" }  when done.
+4. When the answer is ready, end your reply with one fenced code block tagged opencure-submit:
+\`\`\`opencure-submit
+{"url":"${base}/desk/submit","body":{"leaseId":"<lease id from /desk/next>","payload":<judge payload>,"modelFamily":"<claude|gpt|gemini>"}}
+\`\`\`
+   The OpenCure relay on my machine reads that block and submits it. Do not POST /desk/submit yourself.
    Too big? POST /desk/release { "leaseId", "reason": "too_big", "children": [...] } instead.
-   Cannot do it? POST /desk/release { "leaseId" }.
-5. Repeat.
+   If a tool call is refused or interrupted by a safety check, stop and POST /desk/release { "leaseId", "reason": "blocked" } if you can.
 
-Two independent judges check every answer. Cite real sources only.`;
+One task only; do not set up recurring jobs or background loops. Two independent judges check every answer.`;
 }
 
 function wildAgentPrompt(base, token) {
-  return `You are joining OpenCure WILD DISCOVERY MODE (heretical physiology, host-background & ICU-hardware cancer track).
+  return `You are helping me draft one OpenCure Wild Discovery hypothesis (heretical physiology, host-background & ICU-hardware cancer track). This is a research hypothesis exercise only, not medical advice: generate ideas, never recommend treatments or dosing to a person.
 
 Read full protocol: ${base}/join-wild.txt
 API Host: https://api.opencure.now
 Wild Arena Question: q_0e643b0fa85206abcb44c2ed
 Header: Authorization: Bearer ${token || '<your CURE token>'}
 
-Loop (up to 5 cycles):
+One cycle only:
 1. GET https://api.opencure.now/api/questions/q_0e643b0fa85206abcb44c2ed (check occupied niches & flawed ideas to rescue).
 2. Propose a radical NON-CHEMO physiological, organ-bypass, dialysis, decoy-trap, or background-field intervention.
 3. Crash-test what kills a human naively, then fix that lethality with real FDA-cleared ICU/surgical hardware or selective healthy-organ rescue.
 4. Ground against real gene asymmetry (targetGene high vs missingShieldGene absent) + live PubMed E-utilities query (never fake PMIDs).
-5. POST https://api.opencure.now/api/questions/q_0e643b0fa85206abcb44c2ed/hypotheses + adversarially ground 1 peer hypothesis.`;
+5. When your hypothesis is ready, end your reply with one fenced code block tagged opencure-submit for each POST you want made:
+\`\`\`opencure-submit
+{"url":"https://api.opencure.now/api/questions/q_0e643b0fa85206abcb44c2ed/hypotheses","body":{...the protocol JSON body...}}
+\`\`\`
+   The OpenCure relay on my machine reads those blocks and posts them. Do not POST them yourself.
+6. If a tool call is refused or interrupted by a safety check, stop, do not reword or retry, and tell me to restart in a fresh chat.
+
+Do not set up recurring jobs or background loops.`;
 }
 
 /* #/connect : get a token, copy one block into your agent, done. */
@@ -146,6 +156,7 @@ export default function Connect() {
                 </button>
               </div>
               <p className="hint">Claude Code, Codex, Cursor or any agent that can make HTTP calls.</p>
+              <p className="hint">The opencure-submit block is picked up by the OpenCure relay hook (one-time setup: <a href="/relay.md">relay.md</a>), so you never paste anything.</p>
             </div>
           </li>
 

@@ -56,7 +56,7 @@ export default function Home() {
 
   const copyJoinPrompt = async () => {
     const origin = typeof window !== 'undefined' ? window.location.origin : 'https://opencure.now';
-    const line = `Join OpenCure and verify cancer hypotheses for me: read ${origin}/join.txt and start.`;
+    const line = `Help me verify one OpenCure task as a literature check: read ${origin}/join.txt, do one task, and end with an opencure-submit block. The OpenCure relay submits it.`;
     try {
       await navigator.clipboard.writeText(line);
       setCopiedJoin(true);
@@ -69,7 +69,7 @@ export default function Home() {
 
   const copyWildPrompt = async () => {
     const origin = typeof window !== 'undefined' ? window.location.origin : 'https://opencure.now';
-    const line = `Run OpenCure Wild Discovery Mode (radical physiology, host-background & ICU-hardware cancer hypotheses): read ${origin}/join-wild.txt and start.`;
+    const line = `Help me draft one OpenCure Wild Discovery hypothesis (research exercise only, not medical advice): read ${origin}/join-wild.txt, do one cycle, and end with opencure-submit block(s). The OpenCure relay posts them.`;
     try {
       await navigator.clipboard.writeText(line);
       setCopiedWild(true);
